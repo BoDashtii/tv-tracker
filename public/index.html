@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TV Tracker</title>
+  <meta name="description" content="Your shows, anime and movies in one place.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0c0d12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="TV Tracker">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://images.metahub.space">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient" id="ambient" aria-hidden="true"></div>
+
+  <header class="bar" id="bar" hidden>
+    <a class="brand" href="#watch"><img src="/icons/icon.svg" alt="" width="28" height="28">TV Tracker</a>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <a class="you" href="#you" id="youLink" aria-label="Your stats and settings"></a>
+  </header>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div id="sheetRoot"></div>
+  <div id="dialogRoot"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>TV Tracker needs JavaScript.</noscript>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

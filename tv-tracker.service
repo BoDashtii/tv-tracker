@@ -1,0 +1,18 @@
+# systemd unit for TV Tracker. Starts at boot (no login needed) and restarts on crash.
+# Install with the sed one-liner in DEPLOY-PI.md, which fills in your real username.
+
+[Unit]
+Description=TV Tracker
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/tv-tracker
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

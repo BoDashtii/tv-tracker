@@ -1,0 +1,12 @@
+{
+  // Cloud setup for `npm run online`. Everything here fits Cloudflare's free plan.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tv-tracker",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "run_worker_first": ["/api/*"] },
+  "durable_objects": { "bindings": [{ "name": "TRACKER", "class_name": "Tracker" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Tracker"] }]
+}
